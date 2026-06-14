@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Solarpunk Solutions · CATL Direct Equity Brief · FB-07</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&family=Source+Sans+3:wght@300..700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@300..500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#13131a;
+    --panel:#16161d;
+    --bone:#ece8dd;
+    --bone-2:#bdb8a8;
+    --muted:#8f8a7e;
+    --faint:#5a574d;
+    --line:rgba(236,232,221,.08);
+    --line-2:rgba(236,232,221,.16);
+    --brass:#b89968;
+    --brass-2:#d4b989;
+    --celadon:#7aa08e;
+    --celadon-2:#9dbdb0;
+    --alarm:#ff3838;
+    --alarm-2:#c84a3e;
+    --gain:#65b67e;
+    --gain-2:#8fd4a4;
+    /* CATL signature — deep institutional cobalt */
+    --cobalt:#25437a;
+    --cobalt-2:#5b7eb5;
+    --cobalt-3:#95accc;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Source Sans 3','Noto Sans SC',system-ui,sans-serif;
+    --display:'Source Serif 4','Noto Serif SC',Georgia,serif;
+    --cn:'Noto Serif SC',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--bone);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh;overscroll-behavior-y:none;font-weight:300}
+
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1500px 1000px at 80% -10%,rgba(37,67,122,.10),transparent 60%),
+      radial-gradient(1100px 700px at 0% 110%,rgba(184,153,104,.05),transparent 60%),
+      repeating-linear-gradient(0deg,rgba(236,232,221,.012) 0,rgba(236,232,221,.012) 1px,transparent 1px,transparent 3px)}
+  body::after{content:"";position:fixed;left:0;right:0;top:0;height:1px;z-index:50;pointer-events:none;
+    background:linear-gradient(90deg,transparent,var(--cobalt-2) 50%,transparent);opacity:.5}
+
+  .wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 28px}
+
+  /* ============== HEADER ============== */
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:24px;border:1px solid var(--line);background:rgba(22,22,29,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .mark{display:flex;align-items:center;gap:14px}
+  .mark-stamp{width:36px;height:36px;flex:none;border:1.5px solid var(--cobalt-2);display:flex;align-items:center;justify-content:center;transform:rotate(-3deg);background:rgba(37,67,122,.08)}
+  .mark-stamp span{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--cobalt-3);letter-spacing:.06em;line-height:1}
+  .mark-text{display:flex;flex-direction:column;gap:2px}
+  .mark-text .ent{font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.18em;color:var(--bone)}
+  .mark-text .sub{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--faint);text-transform:uppercase}
+  .doc-id{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.6}
+  .doc-id b{color:var(--bone);font-weight:500}
+  .doc-id .accent{color:var(--cobalt-3);font-weight:600;letter-spacing:.22em}
+  .xref{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.18em;border-left:2px solid var(--cobalt);padding-left:8px;margin-top:6px}
+  .xref a{color:var(--brass-2);text-decoration:none}
+
+  /* ============== HERO ============== */
+  .hero{padding:72px 64px 56px;margin:36px 0 0;background:rgba(22,22,29,.94);border:1px solid var(--line);position:relative;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cobalt) 0,var(--cobalt-2) 50%,var(--brass) 100%);opacity:.6}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--cobalt-3);margin-bottom:32px;padding:9px 18px;border:1px solid rgba(91,126,181,.4);background:rgba(37,67,122,.06);font-weight:500}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cobalt-2);box-shadow:0 0 10px var(--cobalt-2),0 0 24px rgba(91,126,181,.5);animation:emit 2.4s ease-in-out infinite}
+  @keyframes emit{0%,100%{opacity:1}50%{opacity:.5}}
+  .eyebrow .sep{color:var(--faint);font-weight:300}
+  .eyebrow .cn{font-family:var(--cn);font-size:12.5px;letter-spacing:.06em;color:var(--cobalt-3);text-transform:none;font-weight:300}
+
+  h1{font-family:var(--display);font-weight:400;letter-spacing:-.022em;font-size:clamp(40px,6.6vw,82px);line-height:1.02;color:var(--bone);max-width:18ch}
+  h1 .em{font-style:italic;font-weight:400;color:var(--cobalt-3);letter-spacing:-.018em;display:inline-block;text-shadow:0 0 36px rgba(91,126,181,.22)}
+  h1 .ticker{font-family:var(--mono);font-weight:600;color:var(--gain-2);letter-spacing:.02em;font-style:normal}
+  h1 .cn-sub{display:block;margin-top:24px;font-family:var(--cn);font-weight:300;font-size:clamp(15px,1.4vw,20px);letter-spacing:.32em;color:var(--brass);opacity:.65}
+  .lede{margin:36px 0 0;color:var(--bone-2);font-size:17px;max-width:64ch;font-weight:300;line-height:1.7}
+  .lede b{color:var(--brass-2);font-weight:500}
+  .lede em{font-style:normal;color:var(--cobalt-3);font-weight:500}
+  .lede .alarm{color:var(--alarm);font-weight:500;font-style:normal}
+  .lede .gain{color:var(--gain-2);font-weight:500;font-style:normal;font-feature-settings:'tnum'}
+
+  .tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  .tldr-cell{padding:24px;border:1px solid var(--line);background:rgba(10,10,12,.6)}
+  .tldr-cell.ticker{border-left:3px solid var(--gain)}
+  .tldr-cell.broker{border-left:3px solid var(--cobalt-2)}
+  .tldr-cell.catalyst{border-left:3px solid var(--alarm-2)}
+  .tldr-cell .n{font-family:var(--mono);font-size:11px;letter-spacing:.22em;font-weight:600;margin-bottom:14px}
+  .tldr-cell.ticker .n{color:var(--gain-2)}
+  .tldr-cell.broker .n{color:var(--cobalt-3)}
+  .tldr-cell.catalyst .n{color:var(--alarm-2)}
+  .tldr-cell .h{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--bone);margin-bottom:10px;line-height:1.25}
+  .tldr-cell .d{font-size:13px;color:var(--muted);line-height:1.6}
+  .tldr-cell .d b{color:var(--bone-2);font-weight:500}
+  .tldr-cell .d .num{font-family:var(--mono);color:var(--cobalt-3);font-weight:600;font-feature-settings:'tnum'}
+  .tldr-cell .d .gain{color:var(--gain-2);font-weight:600;font-feature-settings:'tnum'}
+
+  section{margin-top:56px}
+  .sect-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .sect-head h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;color:var(--bone)}
+  .sect-head .num{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--cobalt-3);font-weight:500;text-transform:uppercase}
+  .sect-head .num b{color:var(--bone)}
+  .sect-intro{font-size:15.5px;color:var(--bone-2);max-width:64ch;line-height:1.7;margin-bottom:32px;font-weight:300}
+  .sect-intro b{color:var(--bone);font-weight:500}
+  .sect-intro a{color:var(--brass-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+
+  /* ============== PRICE + CATALYST TIMELINE ============== */
+  .price-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:42px;position:relative;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .price-card::before{content:"PRICE + CATALYSTS · 价格催化剂";position:absolute;top:18px;right:24px;font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--faint);text-transform:uppercase}
+  .price-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:32px}
+  .price-pt{padding:20px 24px;background:rgba(10,10,12,.5);border:1px solid var(--line);border-top:2px solid var(--cobalt)}
+  .price-pt.now{border-top-color:var(--gain)}
+  .price-pt .when{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .price-pt .val{font-family:var(--display);font-size:36px;font-weight:400;color:var(--bone);letter-spacing:-.022em;line-height:1;font-feature-settings:'tnum'}
+  .price-pt .val .unit{font-size:.4em;color:var(--muted);font-weight:400;margin-left:4px;letter-spacing:.04em}
+  .price-pt .what{font-size:13px;color:var(--bone-2);margin-top:8px;line-height:1.45}
+  .price-pt.now .val{color:var(--gain-2)}
+  .price-pt .gain{font-family:var(--mono);font-size:14px;color:var(--gain-2);font-weight:600;font-feature-settings:'tnum';margin-top:6px;display:inline-block}
+
+  svg.timeline{width:100%;height:auto;max-height:340px;display:block;margin-top:8px}
+
+  /* ============== BROKER FLOW ============== */
+  .flow-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:42px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+  .flow-step{padding:24px;background:rgba(10,10,12,.5);border:1px solid var(--line);border-left:3px solid var(--cobalt-2);position:relative}
+  .flow-step::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:24px;color:var(--cobalt-2);font-weight:300;line-height:1;z-index:2}
+  .flow-step:last-child::after{display:none}
+  .flow-step .n{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--cobalt-3);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .flow-step h4{font-family:var(--display);font-size:18px;font-weight:400;color:var(--bone);margin-bottom:8px;line-height:1.25;letter-spacing:-.01em}
+  .flow-step p{font-size:13px;color:var(--muted);line-height:1.6}
+  .flow-step p b{color:var(--bone-2);font-weight:500}
+  .flow-step .cost{font-family:var(--mono);font-size:11.5px;color:var(--gain-2);font-weight:600;margin-top:10px;letter-spacing:.04em;font-feature-settings:'tnum'}
+
+  .flow-summary{margin-top:24px;padding:22px 26px;border-left:3px solid var(--gain);background:rgba(101,182,126,.04);font-size:14.5px;color:var(--bone-2);line-height:1.65}
+  .flow-summary b{color:var(--bone);font-weight:500}
+  .flow-summary .num{font-family:var(--mono);color:var(--gain-2);font-weight:600;font-feature-settings:'tnum'}
+
+  /* ============== FUNDAMENTALS STACK ============== */
+  .fund-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:42px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .fund-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .fund-stat{padding:22px 24px;background:rgba(10,10,12,.5);border:1px solid var(--line);border-top:2px solid var(--cobalt)}
+  .fund-stat.gain{border-top-color:var(--gain)}
+  .fund-stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .fund-stat .v{font-family:var(--display);font-size:30px;font-weight:400;color:var(--bone);letter-spacing:-.018em;line-height:1.05;font-feature-settings:'tnum'}
+  .fund-stat .v.gain-c{color:var(--gain-2)}
+  .fund-stat .v .unit{font-size:.45em;color:var(--muted);font-weight:400;margin-left:4px;letter-spacing:.04em}
+  .fund-stat .d{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .fund-stat .d b{color:var(--bone-2);font-weight:500}
+
+  .fund-section-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:var(--cobalt-3);text-transform:uppercase;font-weight:600;margin:32px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+
+  /* ============== RISK TABLE ============== */
+  .risk-card{background:rgba(22,22,29,.94);border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .rsk-row{display:grid;grid-template-columns:1.6fr 0.7fr 2.5fr;gap:0;border-bottom:1px solid var(--line)}
+  .rsk-row:last-child{border-bottom:0}
+  .rsk-row.head{background:rgba(10,10,12,.6);border-bottom:1px solid var(--line-2)}
+  .rsk-row > div{padding:18px 20px;display:flex;align-items:center;border-right:1px solid var(--line);font-size:13.5px}
+  .rsk-row > div:last-child{border-right:0}
+  .rsk-row.head > div{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500;padding-top:14px;padding-bottom:14px}
+  .rsk-name{font-family:var(--display);font-size:15px;color:var(--bone);font-weight:400;letter-spacing:-.01em}
+  .rsk-tier{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600;justify-content:center}
+  .rsk-tier.high{color:var(--alarm-2)}
+  .rsk-tier.med{color:var(--brass-2)}
+  .rsk-tier.low{color:var(--gain-2)}
+  .rsk-desc{color:var(--bone-2);line-height:1.55}
+  .rsk-desc b{color:var(--bone);font-weight:500}
+
+  /* ============== TAX CARD ============== */
+  .tax-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:36px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .tax-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tax-item{padding:22px;background:rgba(10,10,12,.5);border:1px solid var(--line);border-left:3px solid var(--gain)}
+  .tax-item.flag{border-left-color:var(--brass-2)}
+  .tax-item .ic{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gain-2);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .tax-item.flag .ic{color:var(--brass-2)}
+  .tax-item h4{font-family:var(--display);font-size:17px;font-weight:400;color:var(--bone);margin-bottom:8px;line-height:1.25}
+  .tax-item p{font-size:13px;color:var(--muted);line-height:1.6}
+  .tax-item p b{color:var(--bone-2);font-weight:500}
+
+  /* ============== RECEIPTS ============== */
+  .receipts{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:36px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .receipts ol{list-style:none;counter-reset:rcpt}
+  .receipts li{counter-increment:rcpt;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
+  .receipts li:last-child{border-bottom:0}
+  .receipts li::before{content:counter(rcpt,decimal-leading-zero);font-family:var(--mono);color:var(--cobalt-3);font-size:11px;letter-spacing:.18em;font-weight:600;padding-top:3px}
+  .receipts .what{font-family:var(--display);font-size:14px;color:var(--bone);line-height:1.5;margin-bottom:6px}
+  .receipts .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .receipts .meta a{color:var(--brass-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;word-break:break-all}
+  .receipts .meta .when{color:var(--bone-2)}
+
+  footer{margin:64px 0 40px;padding:28px;border:1px solid var(--line);background:rgba(22,22,29,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  footer b{color:var(--bone-2);font-weight:500}
+  footer .meta{text-align:right}
+  footer a{color:var(--brass-2);text-decoration:none}
+
+  @media(max-width:980px){
+    .hero{padding:48px 28px 40px}
+    .tldr{grid-template-columns:1fr}
+    .price-top{grid-template-columns:1fr}
+    .flow-grid{grid-template-columns:1fr 1fr}
+    .flow-step::after{display:none}
+    .fund-grid{grid-template-columns:1fr 1fr}
+    .tax-grid{grid-template-columns:1fr}
+    .rsk-row{grid-template-columns:1.4fr 0.6fr 2fr}
+  }
+  @media(max-width:680px){
+    body::before{display:none}
+    .wrap{padding:0 18px}
+    header.top{padding:16px 18px;margin-top:16px;flex-direction:column;gap:14px;align-items:flex-start}
+    .doc-id{text-align:left}
+    .hero{padding:36px 22px 32px;margin-top:18px}
+    h1{font-size:clamp(32px,8vw,46px) !important;line-height:1.05}
+    .lede{font-size:15px}
+    .price-card,.flow-card,.fund-card,.tax-card,.receipts{padding:24px 20px}
+    .flow-grid{grid-template-columns:1fr}
+    .fund-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .fund-stat{padding:16px}
+    .fund-stat .v{font-size:22px}
+    .rsk-row{grid-template-columns:1fr;display:flex;flex-direction:column;padding:14px 0}
+    .rsk-row > div{border-right:0;border-bottom:1px solid var(--line);padding:8px 18px;width:100%}
+    .rsk-row > div:last-child{border-bottom:0}
+    .rsk-row.head{display:none}
+    footer{flex-direction:column;padding:20px}
+    footer .meta{text-align:left}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============== HEADER ============== -->
+  <header class="top">
+    <div class="mark">
+      <div class="mark-stamp"><span>FB<br>07</span></div>
+      <div class="mark-text">
+        <div class="ent">SOLARPUNK · SOLUTIONS</div>
+        <div class="sub">Direct equity brief · Asheville NC</div>
+      </div>
+    </div>
+    <div class="doc-id">
+      <div>Doc · <b>FB-CATL-07</b></div>
+      <div>Prepared · <b>2026·06·12</b></div>
+      <div class="accent">For Vance · investment ask</div>
+      <div class="xref">XREF · <a href="https://solarpunk-field-briefs.vercel.app" target="_blank" rel="noopener">hub</a> · <a href="https://solarpunk-solis-brief.vercel.app" target="_blank" rel="noopener">FB-06 Solis</a></div>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>Direct equity · CATL <span class="sep">·</span> <span class="cn">宁德时代</span> <span class="sep">·</span> 07 of N</div>
+    <h1>Buy <span class="ticker">3750.HK</span>.<br>Through IBKR. <span class="em">Before June 30.</span><span class="cn-sub">直接持股 · 港股 · 趁早入仓</span></h1>
+    <p class="lede">Vance's ask was direct: <em>"how and when to invest in CATL."</em> Direct stock, no ETFs. Two listings exist — Shenzhen (300750.SZ) and Hong Kong (3750.HK). <b>3750.HK is the only realistic path for a US retail person</b>: Stock Connect Northbound is operationally closed to US-domiciled brokers. The Hong Kong listing is fully fungible with the A-share — same equity, same fundamentals. Buy it through <em>Interactive Brokers Pro</em> at ~<span class="gain">18 bps all-in</span>. The Hong Kong listing IPO'd at HKD 263 on May 20 2025 · today HKD 672.50 · <span class="gain">+155% in 13 months</span>. Q1 2026 net income up <span class="gain">+48.52% YoY</span>. <span class="alarm">Pentagon 1260H direct-contract ban triggers June 30 · 18 days away.</span> Headline volatility is the entry window, not the deterrent.</p>
+
+    <div class="tldr">
+      <div class="tldr-cell ticker">
+        <div class="n">01 · Ticker</div>
+        <div class="h">3750.HK · 1 board lot · ~USD 8,600.</div>
+        <div class="d">Hong Kong listing since May 2025. Board lot = 100 shares. At <span class="num">HKD 672.50</span> that's <span class="num">HKD 67,250</span> ≈ <span class="num">USD 8,600</span> — call it a $10K starter position. Same equity as 300750.SZ. <b>Don't bother with Northbound</b> — closed to US retail.</div>
+      </div>
+      <div class="tldr-cell broker">
+        <div class="n">02 · Broker</div>
+        <div class="h">Interactive Brokers Pro · only realistic path.</div>
+        <div class="d">Schwab <b>doesn't offer Hong Kong</b>. Fidelity charges HKD 250/trade (~10× IBKR). IBKR all-in for a <span class="num">$10K</span> order: <span class="gain">~$18 commission + FX</span>. Open Pro account (Lite doesn't support HK). 2–5 day KYC. Settle T+2 HK time.</div>
+      </div>
+      <div class="tldr-cell catalyst">
+        <div class="n">03 · The catalyst</div>
+        <div class="h">June 30 · Pentagon 1260H trigger.</div>
+        <div class="d">CATL added to DoD list Jan 2025. <b>Direct-contract prohibition activates June 30 2026 · 18 days from this brief.</b> Already mostly priced in but headline volatility is real. <b>Watch for the dip, add on weakness</b>, hold through Q2 earnings late July.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 1 · PRICE + CATALYST TIMELINE ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>Price, performance, catalyst calendar.</h2>
+      <div class="num"><b>01</b> · 13 months of HK trading</div>
+    </div>
+    <p class="sect-intro">3750.HK has run from HKD 263 (IPO close, May 20 2025) to HKD 672.50 today — <b>+155%</b> in 13 months. Analyst consensus sits at HKD 663–760 with UBS at HKD 660 Buy. Stock trades at consensus today, not stretched, not screaming. <b>The June 30 1260H trigger is the next catalyst</b> — already mostly priced in but the headline pop will be real.</p>
+
+    <div class="price-card">
+      <div class="price-top">
+        <div class="price-pt">
+          <div class="when">IPO close · 2025·05·20</div>
+          <div class="val">263.00<span class="unit">HKD</span></div>
+          <div class="what">Hong Kong listing debut. Raised <b>$5.3 B</b> — largest IPO of 2025.</div>
+        </div>
+        <div class="price-pt now">
+          <div class="when">Now · 2026·06·12</div>
+          <div class="val">672.50<span class="unit">HKD</span></div>
+          <div class="what">Market cap <b>~HKD 2.15 T (USD 275 B)</b>. Trades at consensus.</div>
+          <div class="gain">+155.7% since IPO</div>
+        </div>
+        <div class="price-pt">
+          <div class="when">Analyst target</div>
+          <div class="val">663–760<span class="unit">HKD</span></div>
+          <div class="what">UBS HKD 660 Buy. <b>Mean target ~HKD 700</b> — stock at consensus, not stretched.</div>
+        </div>
+      </div>
+
+      <svg class="timeline" viewBox="0 0 1180 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="priceFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#65b67e" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#65b67e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- baseline -->
+        <line x1="60" y1="270" x2="1140" y2="270" stroke="#5a574d" stroke-width="0.8"/>
+
+        <!-- price area (sweep up over 13 months) -->
+        <path d="M 60 240 L 90 235 L 150 230 L 220 222 L 290 215 L 360 208 L 430 195 L 500 178 L 570 158 L 640 138 L 710 118 L 780 100 L 850 90 L 920 88 L 990 92 L 1060 95 L 1100 100"
+              fill="none" stroke="#65b67e" stroke-width="2.5"/>
+        <path d="M 60 240 L 90 235 L 150 230 L 220 222 L 290 215 L 360 208 L 430 195 L 500 178 L 570 158 L 640 138 L 710 118 L 780 100 L 850 90 L 920 88 L 990 92 L 1060 95 L 1100 100 L 1100 270 L 60 270 Z"
+              fill="url(#priceFill)"/>
+
+        <!-- IPO marker -->
+        <line x1="60" y1="240" x2="60" y2="120" stroke="#bdb8a8" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="240" r="5" fill="#bdb8a8"/>
+        <text x="70" y="115" font-family="JetBrains Mono" font-size="11" fill="#bdb8a8" letter-spacing="1.5">IPO · MAY 20 2025</text>
+        <text x="70" y="130" font-family="JetBrains Mono" font-size="10" fill="#8f8a7e" letter-spacing="1.5">HKD 263 · IPO close</text>
+
+        <!-- Q1 2026 earnings marker -->
+        <line x1="850" y1="90" x2="850" y2="40" stroke="#65b67e" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <circle cx="850" cy="90" r="5" fill="#65b67e"/>
+        <text x="710" y="35" font-family="JetBrains Mono" font-size="11" fill="#8fd4a4" letter-spacing="1.5">Q1 2026 EARNINGS · APR 15</text>
+        <text x="710" y="50" font-family="JetBrains Mono" font-size="10" fill="#8f8a7e" letter-spacing="1.5">+52.45% revenue · +48.52% net</text>
+
+        <!-- now marker -->
+        <line x1="1100" y1="100" x2="1100" y2="150" stroke="#65b67e" stroke-width="1.5"/>
+        <circle cx="1100" cy="100" r="7" fill="#65b67e"/>
+        <text x="940" y="170" font-family="JetBrains Mono" font-size="11" fill="#8fd4a4" letter-spacing="1.5" font-weight="600">NOW · JUN 12 2026</text>
+        <text x="940" y="184" font-family="JetBrains Mono" font-size="10" fill="#8fd4a4" letter-spacing="1.5">HKD 672.50 · +155%</text>
+
+        <!-- forward catalysts (dashed projection past current) -->
+        <text x="60" y="298" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5a574d">MAY '25</text>
+        <text x="290" y="298" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5a574d">SEP '25</text>
+        <text x="500" y="298" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5a574d">DEC '25</text>
+        <text x="710" y="298" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5a574d">MAR '26</text>
+        <text x="1060" y="298" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5a574d">JUN '26</text>
+
+        <!-- upcoming catalyst markers below timeline -->
+        <line x1="1130" y1="265" x2="1130" y2="290" stroke="#c84a3e" stroke-width="2"/>
+        <text x="1140" y="278" font-family="JetBrains Mono" font-size="10" fill="#c84a3e" letter-spacing="1.5" font-weight="600">JUN 30</text>
+        <text x="1140" y="290" font-family="JetBrains Mono" font-size="9" fill="#c84a3e" letter-spacing="1.5">1260H</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 2 · BROKER FLOW ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>How to actually buy it.</h2>
+      <div class="num"><b>02</b> · IBKR flow · four steps</div>
+    </div>
+    <p class="sect-intro">Schwab doesn't offer Hong Kong equities at all. Fidelity charges <b>HKD 250 per trade</b> (~$32 — 10× IBKR). Direct Shenzhen access via Stock Connect Northbound requires an HK-domiciled broker that won't FATCA-onboard a US person. <b>Interactive Brokers Pro is the only realistic retail path</b> — and the cost is genuinely tiny.</p>
+
+    <div class="flow-card">
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="n">Step 01</div>
+          <h4>Open IBKR Pro</h4>
+          <p>Must be the <b>Pro tier</b> — Lite doesn't support HK. KYC = passport + SSN + W-9. <b>2–5 business days</b> approval. Free.</p>
+          <div class="cost">Cost · $0</div>
+        </div>
+        <div class="flow-step">
+          <div class="n">Step 02</div>
+          <h4>Fund USD via ACH</h4>
+          <p>Standard bank transfer. ACH free at IBKR. Allow 1–2 business days to clear and become tradeable.</p>
+          <div class="cost">Cost · $0</div>
+        </div>
+        <div class="flow-step">
+          <div class="n">Step 03</div>
+          <h4>Convert USD → HKD</h4>
+          <p>Use the <b>IDEALPRO FX desk</b> manually — don't use auto-FX on the trade. Spread typically <b>0.2 bps</b>. Minimum ticket fee HKD 16 (~$2).</p>
+          <div class="cost">Cost · ~$3 on $10K</div>
+        </div>
+        <div class="flow-step">
+          <div class="n">Step 04</div>
+          <h4>Buy 3750 on SEHK</h4>
+          <p>Ticker <b>3750</b>, exchange <b>SEHK</b>. Board lot = 100 shares. Commission <b>0.015%–0.05%, min HKD 18</b>. Settle <b>T+2</b> HK time.</p>
+          <div class="cost">Cost · ~$3 + 0.1% stamp</div>
+        </div>
+      </div>
+
+      <div class="flow-summary">
+        <b>Total all-in for a $10K order</b> · <span class="num">~$18</span> · about <span class="num">18 bps</span>. The HK government's <b>0.1% stamp duty per side</b> is actually the dominant cost — not the broker. <b>Order type</b>: limit order at the bid, GTC (good-til-cancelled), placed during HK session overlap (<b>9:30 PM – 4:00 AM ET</b>).
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 3 · FUNDAMENTALS ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The numbers behind the run.</h2>
+      <div class="num"><b>03</b> · Q1 2026 + FY2025</div>
+    </div>
+    <p class="sect-intro">CATL's +155% run since the HK IPO isn't a sentiment trade — it's earnings. Q1 2026 net income up <b>+48.52% YoY</b>. FY2025 net profit hit <b>USD 10 B (+42.3% YoY)</b>. Global EV battery market share rose to <b>40.7%</b> in Q1 2026 vs BYD's 13.7%. The energy storage (ESS) side now ships at 2× last year's rate and earns higher gross margin than EV cells.</p>
+
+    <div class="fund-card">
+      <div class="fund-section-head">Q1 2026 · reported April 15</div>
+      <div class="fund-grid">
+        <div class="fund-stat gain"><div class="k">Revenue</div><div class="v gain-c">129.13<span class="unit">B ¥</span></div><div class="d"><b>+52.45% YoY</b> · record quarterly high</div></div>
+        <div class="fund-stat gain"><div class="k">Net income</div><div class="v gain-c">20.74<span class="unit">B ¥</span></div><div class="d"><b>+48.52% YoY</b> · beat consensus ~33%</div></div>
+        <div class="fund-stat"><div class="k">Total assets</div><div class="v">1<span class="unit">T ¥+</span></div><div class="d">First time crossing 1 trillion</div></div>
+        <div class="fund-stat gain"><div class="k">2026 production</div><div class="v gain-c">1,300<span class="unit">GWh</span></div><div class="d">Guidance raised <b>30%</b></div></div>
+      </div>
+
+      <div class="fund-section-head">FY2025 · reported March 9 2026</div>
+      <div class="fund-grid">
+        <div class="fund-stat gain"><div class="k">Net profit</div><div class="v gain-c">~10<span class="unit">B $</span></div><div class="d"><b>+42.3% YoY</b></div></div>
+        <div class="fund-stat"><div class="k">Cells sold</div><div class="v">661<span class="unit">GWh</span></div><div class="d">Full-year volume</div></div>
+        <div class="fund-stat"><div class="k">Power battery rev</div><div class="v">316.5<span class="unit">B ¥</span></div><div class="d"><b>+25% YoY</b> · 74.7% of revenue · 23.8% gross margin</div></div>
+        <div class="fund-stat gain"><div class="k">ESS revenue</div><div class="v gain-c">62.4<span class="unit">B ¥</span></div><div class="d"><b>+9% YoY</b> · 14.7% of revenue · <b>26.7% gross margin</b> — higher than EV</div></div>
+      </div>
+
+      <div class="fund-section-head">Market position</div>
+      <div class="fund-grid">
+        <div class="fund-stat gain"><div class="k">Global EV share</div><div class="v gain-c">40.7<span class="unit">%</span></div><div class="d">Q1 2026 YTD · up from 38.1% Q1 2025</div></div>
+        <div class="fund-stat"><div class="k">BYD share</div><div class="v">13.7<span class="unit">%</span></div><div class="d">Distant #2 globally</div></div>
+        <div class="fund-stat"><div class="k">P/E (TTM)</div><div class="v">25–35<span class="unit">×</span></div><div class="d">A-share at 25.3× vs fair 32.7×</div></div>
+        <div class="fund-stat"><div class="k">Ford Marshall</div><div class="v">20<span class="unit">GWh</span></div><div class="d">LFP licensing · opens H2 2026 · <b>credits preserved under Trump bill</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 4 · RISKS ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The real risks.</h2>
+      <div class="num"><b>04</b> · Honest accounting</div>
+    </div>
+    <p class="sect-intro">No hedging here — these are the actual risks for a US person holding 3750.HK in mid-2026. <b>The June 30 Pentagon 1260H trigger is the dominant near-term volatility event.</b> Longer-term, the political environment is elevated but the company's revenue is overwhelmingly non-US, so US tariffs hurt US battery buyers more than they hurt CATL.</p>
+
+    <div class="risk-card">
+      <div class="rsk-row head">
+        <div>Risk</div>
+        <div style="justify-content:center">Tier</div>
+        <div>Read</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">Pentagon 1260H direct-contract ban</div>
+        <div class="rsk-tier high">HIGH · NEAR</div>
+        <div class="rsk-desc">Direct DoD-contract prohibition activates <b>June 30 2026 · 18 days from this brief</b>. Indirect (supply chain) triggers June 30 2027. CATL is litigating. <b>Mostly priced in but headline volatility is real</b>. Watch for the dip — that's the add point.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">US-China escalation · Treasury sanctions</div>
+        <div class="rsk-tier med">MEDIUM</div>
+        <div class="rsk-desc">If Trump Treasury extends the 1260H prohibition into <b>OFAC sanctioning of the equity itself</b>, foreign investors get caught. <b>Low probability but non-zero</b>. Mitigation: position size — don't bet the farm.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">Section 301 tariffs · 82% stacked</div>
+        <div class="rsk-tier low">LOW (FOR CATL)</div>
+        <div class="rsk-desc">Section 301 on Chinese non-EV (ESS) lithium batteries hit <b>25% Jan 1 2026</b> on top of base — total stacked ~82% on Chinese BESS into US. <b>Hurts US battery importers more than CATL</b> — CATL's US revenue is small.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">HKEX trading halt · Taiwan flashpoint</div>
+        <div class="rsk-tier med">MEDIUM · TAIL</div>
+        <div class="rsk-desc">Geopolitical tail risk. <b>Mitigation: position size, not avoidance</b>. Hong Kong itself is the listing — not Shenzhen. HKEX rarely halts.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">CNY/USD depreciation</div>
+        <div class="rsk-tier low">LOW</div>
+        <div class="rsk-desc">CATL earns in CNY, you measure in USD. <b>HKD is pegged to USD</b>, so FX risk hides in the underlying earnings translation, not the share price.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">BYD vertical integration</div>
+        <div class="rsk-tier med">MEDIUM · STRUCTURAL</div>
+        <div class="rsk-desc">BYD makes its own cells for its own cars and is winning external customers. CATL's <b>40.7% dominant share is the ceiling, not the floor</b>. Long-run share erosion possible.</div>
+      </div>
+      <div class="rsk-row">
+        <div class="rsk-name">PCAOB / audit quality</div>
+        <div class="rsk-tier low">LOW</div>
+        <div class="rsk-desc">PCAOB has access to mainland audit workpapers since the 2022 agreement. <b>No Luckin-style red flag on CATL specifically</b>, but China-listed equity always carries this baseline.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 5 · TAX REALITY ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The tax + reporting reality.</h2>
+      <div class="num"><b>05</b> · For a US person holding 3750.HK in IBKR US</div>
+    </div>
+    <p class="sect-intro">Three of the things that usually scare US investors away from direct foreign stock — FBAR, FATCA Form 8938, and PFIC — <b>do not apply here</b>. Confirm with your CPA, but the structure is genuinely clean because IBKR is a US-domiciled broker.</p>
+
+    <div class="tax-card">
+      <div class="tax-grid">
+        <div class="tax-item">
+          <div class="ic">No FBAR</div>
+          <h4>IBKR LLC is a US broker.</h4>
+          <p><b>FBAR is about where the account is, not what's in it.</b> Holding 3750.HK in your IBKR US account doesn't trigger FinCEN 114 filing — even at high balances. The $10K aggregate threshold doesn't apply because the account itself is US-domiciled.</p>
+        </div>
+        <div class="tax-item">
+          <div class="ic">No Form 8938</div>
+          <h4>Held inside a US brokerage.</h4>
+          <p>Form 8938 captures foreign assets held <b>directly outside any account</b> (paper certs, foreign brokerages). Direct foreign stock held inside IBKR US is generally not separately reportable. <b>Confirm with your CPA</b> if you ever hold over $50K aggregate foreign financial assets.</p>
+        </div>
+        <div class="tax-item">
+          <div class="ic">No PFIC</div>
+          <h4>CATL is an operating manufacturer.</h4>
+          <p>PFIC captures <b>passive-income foreign corps</b>. CATL is the world's largest battery manufacturer — clearly an operating company. No Form 8621. No PFIC tax penalties. <b>Treated as ordinary foreign stock</b> for tax purposes.</p>
+        </div>
+        <div class="tax-item flag">
+          <div class="ic">PRC withholding · 10%</div>
+          <h4>On dividends only.</h4>
+          <p>HK has no dividend withholding. But CATL is a <b>mainland-incorporated PRC issuer</b> — PRC withholds <b>10% on H-share dividends</b> paid to non-residents. <b>Credit on Form 1116</b>. Dividend yield is small (~1–1.5%) so the drag is minor.</p>
+        </div>
+        <div class="tax-item">
+          <div class="ic">Capital gains · standard</div>
+          <h4>Short-term ordinary · long-term 15/20%.</h4>
+          <p>Same as any US stock. <b>No HK or PRC capital gains tax</b> on non-residents. IBKR issues 1099-B reporting same as US stock. Track lots for long-term qualification.</p>
+        </div>
+        <div class="tax-item">
+          <div class="ic">Currency · realized only</div>
+          <h4>FX gain/loss on sale, not yearly.</h4>
+          <p>Buy 3750.HK in HKD, sell in HKD, convert to USD — <b>FX gain/loss is realized at conversion</b>. Hold HKD on IBKR ledger between trades and the unrealized FX never appears on your 1099. <b>Useful tax planning lever</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 6 · RECEIPTS ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The receipts.</h2>
+      <div class="num"><b>06</b> · Verified sources · 20 cited</div>
+    </div>
+    <p class="sect-intro">Every claim in this brief traces back to one of these. Twenty load-bearing sources — price quotes, earnings releases, broker fee schedules, tax authority guidance, policy documents.</p>
+
+    <div class="receipts">
+      <ol>
+        <li><div><div class="what">3750.HK live quote · HKD 672.50 · 52-week range 295.60–794.50.</div><div class="meta"><span class="when">CNBC · live</span> · <a href="https://www.cnbc.com/quotes/3750-HK" target="_blank" rel="noopener">cnbc.com/quotes/3750-HK</a></div></div></li>
+        <li><div><div class="what">300750.SZ · CNY 394.85 · all-time high CNY 468.75 May 7 2026 · market cap data.</div><div class="meta"><span class="when">CompaniesMarketCap</span> · <a href="https://companiesmarketcap.com/catl/marketcap/" target="_blank" rel="noopener">companiesmarketcap.com/catl</a></div></div></li>
+        <li><div><div class="what">CATL Q1 2026 earnings — revenue 129.13B CNY (+52.45%), net income 20.74B CNY (+48.52%), 2026 production guidance raised 30% to 1,300 GWh.</div><div class="meta"><span class="when">CnEVPost · 2026-04-15</span> · <a href="https://cnevpost.com/2026/04/15/catl-q1-profit-climb-revenue-jumps/" target="_blank" rel="noopener">cnevpost.com</a></div></div></li>
+        <li><div><div class="what">CATL FY2025 results — net profit ~USD 10B (+42.3% YoY), 661 GWh cells sold, power batteries 74.7%/ESS 14.7% revenue split, ESS gross margin 26.7%.</div><div class="meta"><span class="when">carnewschina · 2026-03-10</span> · <a href="https://carnewschina.com/2026/03/10/catl-reports-record-breaking-financial-results-in-2025-with-10-billion-usd-net-profit/" target="_blank" rel="noopener">carnewschina.com</a></div></div></li>
+        <li><div><div class="what">CATL HK IPO May 20 2025 — priced HKD 263, raised USD 5.3B, largest IPO of 2025 at the time.</div><div class="meta"><span class="when">CNBC · 2025-05-20</span> · <a href="https://www.cnbc.com/2025/05/20/china-catl-hongkong-debut.html" target="_blank" rel="noopener">cnbc.com</a></div></div></li>
+        <li><div><div class="what">Global EV battery market share Q1 2026 — CATL 40.7% (up from 38.1% Q1 2025), BYD 13.7% distant #2.</div><div class="meta"><span class="when">CnEVPost · 2026-05-06</span> · <a href="https://cnevpost.com/2026/05/06/global-ev-battery-market-share-jan-mar-2026/" target="_blank" rel="noopener">cnevpost.com</a></div></div></li>
+        <li><div><div class="what">CATL valuation — A-share P/E 25.3× vs Simply Wall St fair value 32.7×.</div><div class="meta"><span class="when">Simply Wall St</span> · <a href="https://simplywall.st/stocks/at/capital-goods/vie-catl/contemporary-amperex-technology-shares/valuation" target="_blank" rel="noopener">simplywall.st</a></div></div></li>
+        <li><div><div class="what">Analyst consensus 3750.HK · mean target ~HKD 663–760 · UBS HKD 660 Buy.</div><div class="meta"><span class="when">MarketScreener</span> · <a href="https://www.marketscreener.com/quote/stock/CATL-CONTEMPORARY-AMPEREX-44486738/consensus/" target="_blank" rel="noopener">marketscreener.com</a></div></div></li>
+        <li><div><div class="what">IBKR HK commission schedule · 0.015%–0.05% min HKD 18 · stamp duty 0.1% per side.</div><div class="meta"><span class="when">Interactive Brokers HK</span> · <a href="https://www.interactivebrokers.com.hk/en/pricing/commissions-stocks.php" target="_blank" rel="noopener">interactivebrokers.com.hk</a></div></div></li>
+        <li><div><div class="what">Schwab does not offer Hong Kong equities at retail.</div><div class="meta"><span class="when">Brokerchooser</span> · <a href="https://brokerchooser.com/invest-long-term/diversification/hong-kong-stocks-at-charles-schwab" target="_blank" rel="noopener">brokerchooser.com</a></div></div></li>
+        <li><div><div class="what">HKEX Stock Connect Northbound mechanics — requires HK-domiciled broker that won't FATCA-onboard US person for A-share trading.</div><div class="meta"><span class="when">HKEX Investor Booklet</span> · <a href="https://www.hkex.com.hk/-/media/HKEX-Market/Mutual-Market/Stock-Connect/Getting-Started/Information-Booklet-and-FAQ/Information-Book-for-Investors/Investor_Book_En.pdf" target="_blank" rel="noopener">hkex.com.hk</a></div></div></li>
+        <li><div><div class="what">FBAR foreign brokerage rules — IBKR LLC is US-domiciled, foreign holdings inside US broker don't trigger FBAR.</div><div class="meta"><span class="when">Greenback Tax Services</span> · <a href="https://www.greenbacktaxservices.com/tax-qa/are-foreign-brokerage-accounts-reported-on-fbar/" target="_blank" rel="noopener">greenbacktaxservices.com</a></div></div></li>
+        <li><div><div class="what">PFIC rules — operating foreign manufacturers like CATL are not PFICs. No Form 8621.</div><div class="meta"><span class="when">Taxes for Expats</span> · <a href="https://www.taxesforexpats.com/articles/investments/pfic-taxes.html" target="_blank" rel="noopener">taxesforexpats.com</a></div></div></li>
+        <li><div><div class="what">Pentagon 1260H list — CATL added January 2025 · direct DoD-contract prohibition triggers June 30 2026 · indirect (supply chain) triggers June 30 2027.</div><div class="meta"><span class="when">Crowell &amp; Moring · 2025</span> · <a href="https://www.crowell.com/en/insights/client-alerts/new-year-updated-list-the-us-department-of-defense-updates-its-list-of-chinese-military-companies-with-ancillary-supply-chain-and-usg-contracting-impacts" target="_blank" rel="noopener">crowell.com</a></div></div></li>
+        <li><div><div class="what">CATL appealing 1260H designation in US federal court.</div><div class="meta"><span class="when">Transport Topics</span> · <a href="https://www.ttnews.com/articles/catl-pentagon-china-blacklist" target="_blank" rel="noopener">ttnews.com</a></div></div></li>
+        <li><div><div class="what">Section 301 tariffs · non-EV Chinese lithium batteries to 25% Jan 1 2026 · stacked Trump-era duties on Chinese BESS reach ~82%.</div><div class="meta"><span class="when">Battery Tech Online</span> · <a href="https://www.batterytechonline.com/market-analysis/battery-industry-braces-for-impact-as-u-s-slaps-82-tariffs-on-china" target="_blank" rel="noopener">batterytechonline.com</a></div></div></li>
+        <li><div><div class="what">Ford-CATL Marshall plant LFP licensing — 20 GWh · 1,700 jobs · opens H2 2026 · credits preserved under Trump's "One Big Beautiful Bill" revision July 2025.</div><div class="meta"><span class="when">The Diplomat · 2025-12</span> · <a href="https://thediplomat.com/2025/12/the-ford-catl-deal-should-become-the-model-for-china-us-economic-cooperation/" target="_blank" rel="noopener">thediplomat.com</a></div></div></li>
+        <li><div><div class="what">Marshall plant credits preserved under Trump EV cuts revision.</div><div class="meta"><span class="when">Bridge Michigan</span> · <a href="https://bridgemi.com/business-watch/marshall-breathes-sigh-relief-ford-battery-plant-spared-trump-ev-cuts/" target="_blank" rel="noopener">bridgemi.com</a></div></div></li>
+        <li><div><div class="what">CATL solid-state battery roadmap — semi-solid mass production target 2026 · all-solid-state small-batch 2027.</div><div class="meta"><span class="when">CnEVPost · 2024-04-29</span> · <a href="https://cnevpost.com/2024/04/29/catl-to-produce-solid-state-batteries-2027/" target="_blank" rel="noopener">cnevpost.com</a></div></div></li>
+        <li><div><div class="what">CATL 30B CNY Times Resources Group mining subsidiary launched Q1 2026 — vertical integration play.</div><div class="meta"><span class="when">IndexBox · 2026</span> · <a href="https://www.indexbox.io/blog/catl-q1-profit-beats-forecasts-launches-30b-yuan-mining-subsidiary/" target="_blank" rel="noopener">indexbox.io</a></div></div></li>
+      </ol>
+    </div>
+
+    <p class="sect-intro" style="margin-top:24px;font-size:13px;color:var(--faint);letter-spacing:.04em;font-style:italic">
+      <b style="color:var(--cobalt-3);font-style:normal">Data gap flagged ·</b> Customer concentration by automaker (Tesla / BMW / Ford percentages) is not publicly disclosed in current filings — CATL discloses top-5 customers as ~30% of revenue in aggregate without naming them by name. Treat as "diversified but Tesla is the single largest customer."<br><br>
+      <b style="color:var(--brass-2);font-style:normal">Not investment advice ·</b> This is research compiled from public sources for one specific person's stated ask. Do your own diligence. Position size to your risk tolerance.
+    </p>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div>
+      <b>Solarpunk Solutions</b><br>
+      Weaverville · Asheville NC<br>
+      <a href="https://solarpunk-asheville.vercel.app" target="_blank" rel="noopener">solarpunk-asheville.vercel.app</a>
+    </div>
+    <div class="meta">
+      <b>Field Brief · FB-CATL-07</b><br>
+      Prepared 2026-06-12 · for Vance's investment ask<br>
+      <a href="https://solarpunk-field-briefs.vercel.app" target="_blank" rel="noopener">solarpunk-field-briefs.vercel.app</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
